@@ -1,9 +1,13 @@
+// Entry point and interactive menu for the log file analyzer.
+
 #include "LogAnalyzer.h"
 
 int main()
 {
+    // Create the analyzer that owns the log records and statistics.
     LogAnalyzer obj;
 
+    // Load the input file before offering any analysis operations.
     if(!obj.readLogFile("logfile.txt"))
     {
         return 1;
@@ -11,6 +15,7 @@ int main()
 
     int choice;
 
+    // Repeat the menu until the user selects Exit.
     do
     {
         cout << "\n========== LOG FILE ANALYZER ==========\n";
@@ -28,6 +33,7 @@ int main()
 
 	cout << "\nEnter your choice: ";
 
+	// Recover from non-numeric menu input by clearing the stream and discarding the line.
 	if(!(cin >> choice))
 	{
   	  cout << "Invalid input! Please enter a number.\n";
@@ -37,16 +43,17 @@ int main()
 
     	continue;
 	}
+        // Dispatch the selected operation to the LogAnalyzer object.
         switch(choice)
         {
-       	    case 1:
+       	    case 1: // Display all stored records.
          	   obj.displayAllLogs();
     			break;
 
-	    case 2:
+	    case 2: // Show counts grouped by log level.
     		   obj.displayLogLevelFrequency();
     			break;
-            case 3:
+            case 3: // Read an IP address and find exact matches.
             {
                 string ip;
                 cout << "Enter IP address: ";
@@ -55,7 +62,7 @@ int main()
                 break;
             }
 
-            case 4:
+            case 4: // Filter records by the requested log level.
             {
                 string level;
                 cout << "Enter log level: ";
@@ -64,7 +71,7 @@ int main()
                 break;
             }
 
-            case 5:
+            case 5: // Find all records for a calendar date.
             {
                 string date;
                 cout << "Enter date (YYYY-MM-DD): ";
@@ -73,15 +80,15 @@ int main()
                 break;
             }
 
-            case 6:
+            case 6: // Sort and display records chronologically.
                 obj.sortByTimestamp();
                 break;
 
-            case 7:
+            case 7: // Show the three most frequent IP addresses.
                 obj.displayTopIPs();
                 break;
 
-            case 8:
+            case 8: // Read a single keyword and search message text.
             {
                 string keyword;
                 cout << "Enter keyword: ";
@@ -90,12 +97,13 @@ int main()
                 break;
             }
 
-            case 9:
+            case 9: // Read a start timestamp and duration in minutes.
             {
                 string timestamp;
                 int duration;
 
                 cout << "Enter starting timestamp (YYYY-MM-DD HH:MM:SS): ";
+                // Consume leading whitespace so getline reads the complete timestamp.
                 cin >> ws;
                 getline(cin, timestamp);
 
@@ -106,7 +114,7 @@ int main()
                 break;
             }
 
-            case 10:
+            case 10: // Terminate the menu loop.
                 cout << "Exiting Log File Analyzer...\n";
                 break;
 

@@ -1,3 +1,5 @@
+// Log parsing, validation, searching, sorting and statistical analysis.
+
 #include"LogAnalyzer.h"
 #include<sstream>
 #include<queue>
@@ -8,6 +10,7 @@
 #include <cctype>
 
 
+// Display every valid record in the current vector order and print the total.
 void LogAnalyzer::displayAllLogs()
 {
     if(logs.empty())
@@ -32,6 +35,7 @@ void LogAnalyzer::displayAllLogs()
 }
 
 
+// Display the frequency of each log level from the ordered map.
 void LogAnalyzer::displayLogLevelFrequency()
 {
     if(levelCount.empty())
@@ -42,6 +46,7 @@ void LogAnalyzer::displayLogLevelFrequency()
 
     cout << "\n========== LOG LEVEL FREQUENCY ==========\n";
 
+    // A map iterates in key order; each pair holds a level and its count.
     for(const auto &item : levelCount)
     {
         cout << item.first << " : "
@@ -51,6 +56,7 @@ void LogAnalyzer::displayLogLevelFrequency()
 
 
 // Check whether the date and time are valid
+// Validate date/time format, numeric ranges and calendar dates, including leap years.
 bool isValidTimestamp(string date, string time)
 {
     if(date.length() != 10 || time.length() != 8)
@@ -60,6 +66,7 @@ bool isValidTimestamp(string date, string time)
        time[2] != ':' || time[5] != ':')
         return false;
 
+    // Verify that all non-separator characters in the date are digits.
     for(int i = 0; i < date.length(); i++)
     {
         if(i == 4 || i == 7)
@@ -69,6 +76,7 @@ bool isValidTimestamp(string date, string time)
             return false;
     }
 
+    // Apply the same digit check to the time fields.
     for(int i = 0; i < time.length(); i++)
     {
         if(i == 2 || i == 5)
@@ -78,6 +86,7 @@ bool isValidTimestamp(string date, string time)
             return false;
     }
 
+    // Convert validated numeric substrings for calendar and range checks.
     int year  = stoi(date.substr(0, 4));
     int month = stoi(date.substr(5, 2));
     int day   = stoi(date.substr(8, 2));
@@ -92,6 +101,7 @@ bool isValidTimestamp(string date, string time)
     if(hour > 23 || minute > 59 || second > 59)
         return false;
 
+    // February is adjusted to 29 days for a leap year.
     int daysInMonth[] = {
         31, 28, 31, 30, 31, 30,
         31, 31, 30, 31, 30, 31
@@ -111,6 +121,7 @@ bool isValidTimestamp(string date, string time)
 
 
 // Check whether the IP address is valid
+// Validate dotted-decimal IPv4 addresses using four numeric octets.
 bool isValidIP(string ip)
 {
 if(ip.empty() || ip.front() == '.' || ip.back() == '.')
@@ -119,6 +130,7 @@ if(ip.empty() || ip.front() == '.' || ip.back() == '.')
     string part;
     int count = 0;
 
+    // Split the address at dots and validate each octet.
     while(getline(ss, part, '.'))
     {
         if(part.empty())
@@ -141,6 +153,7 @@ if(ip.empty() || ip.front() == '.' || ip.back() == '.')
     return count == 4;
 }
 
+// Display and count records in the interval [start, end), excluding the end timestamp.
 void LogAnalyzer::countRequestsByTimeWindow(string startTimestamp, int durationMinutes)
 {
     if(logs.empty())
@@ -168,6 +181,7 @@ void LogAnalyzer::countRequestsByTimeWindow(string startTimestamp, int durationM
         return;
     }
 
+    // Convert calendar time to a comparable local-time value.
     time_t start = mktime(&startTime);
 
     if(start == -1)
@@ -177,13 +191,14 @@ void LogAnalyzer::countRequestsByTimeWindow(string startTimestamp, int durationM
     }
 
     // Calculate the ending timestamp
-    time_t end = start + (durationMinutes * 60);
+    time_t end = start + (durationMinutes * 60); // Convert minutes to seconds.
 
     int count = 0;
 
     
     for(const auto &item : logs)
     {
+        // Parse each stored timestamp into a calendar-time structure.
         tm logTime = {};
 
         stringstream logStream(item.timestamp);
@@ -212,6 +227,7 @@ void LogAnalyzer::countRequestsByTimeWindow(string startTimestamp, int durationM
     cout << "\nTotal requests in the time window: " << count << endl;
 }
 
+// Accept only the three supported, case-sensitive log levels.
 bool isValidLevel(string level)
 {
     if(level == "INFO" ||
@@ -224,6 +240,7 @@ bool isValidLevel(string level)
     return false;
 }
 
+// Read the input file, reject invalid records and populate all four STL containers.
 bool LogAnalyzer::readLogFile(string filename)
 {
     ifstream fin(filename);
@@ -245,6 +262,7 @@ bool LogAnalyzer::readLogFile(string filename)
     int validCount = 0;
     int invalidCount = 0;
 
+    // Process one complete line at a time, retaining line numbers for diagnostics.
     while(getline(fin, line))
     {
         lineNumber++;
@@ -318,13 +336,14 @@ bool LogAnalyzer::readLogFile(string filename)
         logs.push_back(entry);
 
         // Update frequency containers
-        levelCount[level]++;
-        ipCount[ip]++;
-        timelogs.insert({entry.timestamp, entry});
+        levelCount[level]++; // Count occurrences of this log level.
+        ipCount[ip]++; // Count requests from this IP address.
+        timelogs.insert({entry.timestamp, entry}); // Maintain a timestamp-ordered index; duplicates are allowed.
 
         validCount++;
     }
 
+    // Distinguish a stream I/O error from normal end-of-file.
     if(fin.bad())
     {
         cout << "Error occurred while reading the file" << endl;
@@ -343,10 +362,11 @@ bool LogAnalyzer::readLogFile(string filename)
 }
 
 
+// Find records whose IP address exactly matches the supplied address.
 void LogAnalyzer::searchByIP(string ip)
 {
 	
-	int flag=0;
+	int flag=0; // Tracks whether at least one matching IP was found.
 	for(const auto &item : logs)
 	{
 		if(ip==item.IP_address)
@@ -366,6 +386,7 @@ void LogAnalyzer::searchByIP(string ip)
 }
 
 
+// Find records on the specified date, regardless of their time.
 void LogAnalyzer::searchByDate(string date)
 {
 	
@@ -374,6 +395,7 @@ void LogAnalyzer::searchByDate(string date)
 	
 	for(const auto &item : logs)
 	{
+		// Extract only the date portion before the separating space.
 		string logDate=item.timestamp.substr(0,item.timestamp.find(' '));
 		if(date==logDate)
 		{
@@ -390,6 +412,7 @@ void LogAnalyzer::searchByDate(string date)
 	cout<<"-----------------------------"<<endl;
 }
 
+// Display records matching the requested log level, including ERROR records.
 void LogAnalyzer::filterByLevel(string level)
 {
 	
@@ -413,6 +436,7 @@ void LogAnalyzer::filterByLevel(string level)
 
 }
 
+// Sort the stored vector in ascending timestamp order using bubble sort.
 void LogAnalyzer::sortByTimestamp()
 {
 	if(logs.empty())
@@ -425,6 +449,8 @@ void LogAnalyzer::sortByTimestamp()
 		return a.timestamp < b.timestamp;
 	});
 	*/
+	// Fixed-width YYYY-MM-DD HH:MM:SS strings sort chronologically.
+	// Each bubble-sort pass moves the largest remaining timestamp to the end.
 	for(int i=0;i<logs.size()-1;i++)
 	{
 		for(int j=0;j<logs.size()-i-1;j++)
@@ -443,6 +469,7 @@ void LogAnalyzer::sortByTimestamp()
 	}
 }
 
+// Rank IP addresses by request count and display up to three results.
 void LogAnalyzer::displayTopIPs()
 {
     if(ipCount.empty())
@@ -451,6 +478,7 @@ void LogAnalyzer::displayTopIPs()
         return;
     }
 
+    // Copy hash-map entries into a vector so they can be reordered by count.
     vector<pair<string, int>> ranking;
 
     // Step 1: Copy IP address and request count
@@ -459,7 +487,7 @@ void LogAnalyzer::displayTopIPs()
         ranking.push_back(item);
     }
 
-    // Step 2: Bubble sort in descending order
+    // Step 2: Bubble sort in descending request-count order (not IP order).
     for(int i = 0; i < ranking.size() - 1; i++)
     {
         for(int j = 0; j < ranking.size() - i - 1; j++)
@@ -478,6 +506,7 @@ void LogAnalyzer::displayTopIPs()
     // Step 3: Display top 3 IP addresses
     cout << "\nTop 3 Frequent IP Addresses:\n";
 
+    // Equal counts retain the hash-map iteration order; no tie-break rule is applied.
     int limit = ranking.size();
 
     if(limit > 3)
@@ -490,6 +519,7 @@ void LogAnalyzer::displayTopIPs()
     }
 }
 
+// Search message text for a case-insensitive substring without modifying stored logs.
 void LogAnalyzer::searchByKeyword(string keyword)
 {
     if(logs.empty())
@@ -511,7 +541,7 @@ void LogAnalyzer::searchByKeyword(string keyword)
 
     for(const auto &item : logs)
     {
-        string message = item.message;
+        string message = item.message; // Work on a copy to preserve original text.
 
         // Convert message to lowercase
         transform(message.begin(), message.end(), message.begin(),
@@ -520,6 +550,7 @@ void LogAnalyzer::searchByKeyword(string keyword)
                       return tolower(ch);
                   });
 
+        // find() returns npos when the keyword is absent.
         if(message.find(keyword) != string::npos)
         {
             count++;

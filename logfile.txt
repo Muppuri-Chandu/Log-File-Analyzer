@@ -7,3 +7,64 @@
 2025-09-13 10:13:45 WARN 300.168.0.3 Invalid IP
 2025-09-13 10:15:23 INFO 192.168.0.1
 2025-09-13 10:18:00 UNKNOWN 192.168.0.4 Something happened
+2025-09-13 10:15:00 INFO 192.168.0.1 User session started
+2025-09-13 10:15:09 INFO 192.168.0.2 File download completed
+2025-09-13 10:15:18 WARN 192.168.0.1 Slow database query detected
+2025-09-13 10:16:27 INFO 192.168.0.3 Database connection established
+2025-09-13 10:16:36 ERROR 192.168.0.2 Service unavailable
+2025-09-13 10:16:45 WARN 192.168.0.1 Memory usage approaching limit
+2025-09-13 10:17:54 ERROR 192.168.0.4 Request timeout occurred
+2025-09-13 10:17:03 INFO 192.168.0.5 File download completed
+2025-09-13 10:56:44 INFO 192.168.0.2 Health check passed
+2025-09-14 10:03:57 WARN 192.168.0.6 Memory usage approaching limit
+2025-09-15 10:10:10 INFO 192.168.0.3 Cache refreshed
+2025-09-16 10:17:23 ERROR 192.168.0.1 Authentication failed
+2025-09-13 10:24:36 WARN 192.168.0.2 Request latency increased
+2025-09-14 10:31:49 ERROR 192.168.0.1 Service unavailable
+2025-09-15 10:38:02 INFO 192.168.0.3 Health check passed
+2025-09-16 10:45:15 INFO 192.168.0.2 Database connection established
+2025-09-13 10:52:28 WARN 192.168.0.1 Request latency increased
+2025-09-14 10:59:41 INFO 192.168.0.4 API request completed
+2025-09-15 10:06:54 ERROR 192.168.0.5 Database connection failed
+2025-09-16 10:13:07 WARN 192.168.0.2 Disk space running low
+2025-09-13 16:20:20 ERROR 192.168.0.6 Authentication failed
+2025-09-14 17:27:33 INFO 192.168.0.3 Database connection established
+2025-09-15 18:34:46 INFO 192.168.0.1 Cache refreshed
+2025-09-16 19:41:59 WARN 192.168.0.2 Disk space running low
+2025-09-13 08:48:12 INFO 192.168.0.1 User logout successful
+2025-09-14 09:55:25 ERROR 192.168.0.3 File upload failed
+2025-09-15 10:02:38 WARN 192.168.0.2 Retry attempt scheduled
+2025-09-16 11:09:51 ERROR 192.168.0.1 Database connection failed
+2025-09-13 12:16:04 INFO 192.168.0.4 Cache refreshed
+2025-09-14 13:23:17 INFO 192.168.0.5 API request completed
+2025-09-15 14:30:30 WARN 192.168.0.2 Retry attempt scheduled
+2025-09-16 15:37:43 INFO 192.168.0.6 User session started
+2025-09-13 16:44:56 ERROR 192.168.0.3 Request timeout occurred
+2025-09-14 17:51:09 WARN 192.168.0.1 Slow database query detected
+2025-09-15 18:58:22 ERROR 192.168.0.2 File upload failed
+2025-09-16 19:05:35 INFO 192.168.0.1 API request completed
+2025-09-13 08:12:48 INFO 192.168.0.3 User logout successful
+2025-09-14 09:19:01 WARN 192.168.0.2 Slow database query detected
+2025-09-15 10:26:14 INFO 192.168.0.1 File download completed
+2025-09-16 11:33:27 ERROR 192.168.0.4 Service unavailable
+2025-09-13 12:40:40 WARN 192.168.0.5 Memory usage approaching limit
+2025-09-14 13:47:53 ERROR 192.168.0.2 Request timeout occurred
+2025-09-15 14:54:06 INFO 192.168.0.6 User logout successful
+2025-09-16 15:01:19 INFO 192.168.0.3 User session started
+2025-09-13 16:08:32 WARN 192.168.0.1 Memory usage approaching limit
+2025-09-14 17:15:45 INFO 192.168.0.2 Health check passed
+2025-09-15 18:22:58 ERROR 192.168.0.1 Authentication failed
+2025-09-16 19:29:11 WARN 192.168.0.3 Request latency increased
+2025-09-13 08:36:24 ERROR 192.168.0.2 Service unavailable
+2025-09-14 09:43:37 INFO 192.168.0.1 User session started
+2025-09-15 10:50:50 INFO 192.168.0.4 File download completed
+2025-09-13 10:15:23 INFO 192.168.0.1 Duplicate timestamp test
+2025-09-13 10:17:00 WARN 192.168.0.3 Time window boundary test
+2025-09-14 00:00:00 INFO 192.168.0.2 Daily maintenance started
+2025-09-13 23:59:59 INFO 192.168.0.1 Daily report generated
+2025-02-29 10:00:00 INFO 192.168.0.1 Invalid calendar date
+2025-09-14 25:00:00 WARN 192.168.0.2 Invalid hour
+2025-09-14 10:00:00 INFO 192.168.0 Invalid IPv4 octet count
+2025-09-14 10:00:00 DEBUG 192.168.0.3 Unsupported level
+2025-09-14 10:00:00 ERROR 192.168.0.4
+Malformed log record
